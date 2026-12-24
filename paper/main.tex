@@ -29,7 +29,7 @@
 \author{Nicholas Amirsoleimani}
 \address{Independent researcher}
 \email{namir@berkeley.edu}
-\date{23 December 2026}
+\date{24 December 2026}
 \subjclass[2020]{Primary 05C35; Secondary 05C10, 05C70}
 \keywords{Bipartite subgraph, maximum cut, cubic graph, planar graph, triangulation, T-join}
 
@@ -294,11 +294,12 @@ In the proof of \eqref{eq:t}, the choice of $T$ was used only to see that the ve
 
 \subsection*{Tests by computer}
 The proofs do not depend on any computation. Independently of them, a program checked Theorem~\ref{thm:join} for all plane triangulations with at most $13$ vertices and all sets $T$ of an even number of vertices (about $2.2\cdot10^8$ pairs, with $\lambda\ge5$ in $536{,}064$ of them), and Theorem~\ref{thm:cut} for all graphs with $n\le20$. Another one computed the largest bipartite subgraphs of the graphs in Section~\ref{sec:cubic} for $n=38$, $76$, and $114$
-by going through all partitions of the vertices of Figure~\ref{fig:piece}(b). The programs are in the folder \texttt{programs} that comes with this paper.
+by going through all partitions of the vertices of Figure~\ref{fig:piece}(b). The folders \texttt{programs} and \texttt{lean} that come with this paper contain the programs and the formal proof.
 
 %=====================================================================
+\enlargethispage{3\baselineskip}
 \section*{Use of artificial intelligence}
-The author started and directed this work. Claude, a language model by Anthropic, was used throughout: in the search for the examples and the proofs, for the programs, and in writing the text. Unlike the theorem in \cite{Shermer26}, the results of this paper have not been verified in a proof assistant. The author takes responsibility for the content.
+The author started and directed this work. Claude, a language model by Anthropic, was used throughout: in the search for the examples and the proofs, for the programs and the formal proof, and in writing the text. Theorems~\ref{thm:cut} and~\ref{thm:join} have been verified in Lean~4 with Mathlib (folder \texttt{lean}). There, planar graphs are described by the cyclic order of the edges at every vertex and by Euler's formula. What remains to be judged is whether the formal statements say what they should. The author takes responsibility for the content.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

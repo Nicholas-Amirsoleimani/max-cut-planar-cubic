@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The largest cut of a 3-connected planar cubic triangle-free graph and T-joins in triangulations"
+  description: >-
+    Lean 4 and Mathlib proof of three theorems. (1) Every 3-connected cubic planar triangle-free graph
+    with n vertices has a bipartite subgraph with at least min(5n/4 - 1, 47n/38) edges; for n >= 76
+    this is 47n/38. (2) For every k >= 1 there is such a graph with 38k vertices in which no bipartite
+    subgraph has more than 47k edges, so the constant 47/38 is best possible. (3) In a simple plane
+    triangulation with N vertices, every set T of an even number of vertices has a T-join with at most
+    N/2 + max(0, l - 4)/4 edges, where l is the number of innermost sides of separating triangles that
+    are contained in T. That the constant in (1) cannot be larger than 47/38 was shown by Thomassen in
+    2006; the best lower bound that we are aware of was 39n/32 - 9/16, by Cui and Wang (2009). Planar
+    graphs are described by rotation systems with Euler's formula V - E + F = 2. The proof of (3) uses
+    a min-max formula for T-joins by Frank, Sebő and Tardos (1984); the half of it that is needed is
+    proved here, too, for all finite connected graphs.
+  authors:
+    - "Nicholas Amirsoleimani"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Nicholas Amirsoleimani"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C10, 05C70]
+
+sources:
+  - title: "The largest cut of a 3-connected planar cubic triangle-free graph and T-joins in triangulations"
+    authors:
+      - "Nicholas Amirsoleimani"
+    type: paper
+    location: "paper/main.pdf in this repository (24 December 2026), Theorems 1.1 and 1.2"
+    relationship: formalizes
+    note: >-
+      Both theorems are proved here in full. The formal proof follows the paper, with other arguments in
+      several places (see fidelity), so Lean verifies the theorems, not every sentence of the paper.
+      The paper is a preprint, and no human expert has checked it yet.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "On the max-cut problem for a planar, cubic, triangle-free graph, and the Chinese postman problem for a planar triangulation"
+    authors:
+      - "Carsten Thomassen"
+    type: paper
+    id: "doi:10.1002/jgt.20178"
+    location: "Journal of Graph Theory 53 (2006), 261-269"
+    relationship: background
+    note: >-
+      Shows that the constant cannot be larger than 47/38, and proves the lower bound 29n/24 - 7/6. The
+      second theorem here is about examples of this kind.
+  - title: "Maximum bipartite subgraphs of cubic triangle-free planar graphs"
+    authors:
+      - "Qing Cui"
+      - "Jian Wang"
+    type: paper
+    id: "doi:10.1016/j.disc.2007.12.001"
+    location: "Discrete Mathematics 309 (2009), 1091-1111"
+    relationship: background
+    note: "Lower bound 39n/32 - 9/16, the best one before this paper that we are aware of. Nothing of its proof is used."
+  - title: "Covering directed and odd cuts"
+    authors:
+      - "András Frank"
+      - "András Sebő"
+      - "Éva Tardos"
+    type: paper
+    id: "doi:10.1007/BFb0121011"
+    location: "Mathematical Programming Studies 22 (1984), 99-112"
+    relationship: background
+    note: >-
+      The min-max formula for T-joins. The inequality that is needed (some partition of the vertices gives
+      at least twice the size of a smallest T-join) is proved in MaxCut/FstCount.lean by a direct
+      argument with the sizes of smallest joins, in the spirit of Sebő's distances.
+
+status:
+  scope: >-
+    Proved in full: Theorem 1.1 of the paper, that is, the lower bound (bipartite_subgraph) and the
+    examples (bipartite_subgraph_sharp), and Theorem 1.2 (join_in_triangulation). Not formalized: the remarks
+    in Section 5 of the paper, in particular that Theorem 1.2 is best possible; that the first term of
+    the minimum is exact for the dodecahedron; statements about earlier work; the tests by computer.
+    Not proved here, and used only to read the statements: that a connected graph is planar in the usual
+    sense if and only if it has a rotation system with V - E + F = 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: bipartite_subgraph
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: bipartite_subgraph_sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: join_in_triangulation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents with access to the Lean compiler, Mathlib and a shell wrote the Lean files on 23 and 24
+        December 2026, from the written proof in the paper and under the author's direction. The
+        statements were fixed first; seven agents then proved the parts side by side.
+      cost:
+        wall_time: "about half an hour"
+        spend_usd: "subscription-based"
+        hardware: "one laptop"
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Used in the search for the theorems and their proofs, and for the programs that test them on
+        small graphs. The formal proof does not depend on these programs. Theorem 1.2 was first proved
+        with Claude Fable 5.2.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "two laptops"
+  notes: >-
+    The author started and directed the work and takes responsibility for it. Claude, a language model
+    by Anthropic, was used throughout: in the search for the proof, for the programs and the formal
+    proof, and in writing the text of the paper. The proof uses no native_decide and no axioms beyond
+    the three standard ones.
+
+fidelity:
+  divergences: >-
+    (1) The paper speaks of graphs in the plane. Here an embedding is a rotation system: for every
+    vertex a cyclic order of the edges at it. It determines the faces, and it is plane if
+    V - E + F = 2. All theorems are about connected graphs. (2) Theorem 1.1 is split into two theorems.
+    That the bound is 47n/38 for n >= 76 is a consequence that is not stated separately. The examples
+    are stated for n = 38k, k >= 1. (3) Theorem 1.2 says that a T-join with at most so many edges exists;
+    the smallest size t(H,T) has no name in the statement file. (4) A bipartite subgraph is a
+    2-colorable subgraph on the same vertices. (5) Other arguments than in the paper: facts about
+    regions of the plane are replaced by Euler's formula for all sets of edges (euler_sub); the formula of
+    Frank, Sebő and Tardos is proved, not quoted, and only the inequality that is needed; Lemma 3.2 is
+    proved by counting in the whole triangulation instead of the smaller one; the duality of cuts and
+    T-joins is proved by ranks over the field with two elements; in the examples every vertex of a ladder is
+    replaced by a dodecahedron without one vertex, and the upper bound counts the 5-cycles in each
+    piece instead of using the dual graph.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (a separate session that had not written the files)"
+  notes: >-
+    No human expert has reviewed the formal proof, its statements or the paper. A separate AI session
+    compared the definitions and the three statements with the paper and tested the definitions in Lean:
+    K5 and K3,3 are not planar in the sense used here, the cube satisfies all hypotheses of the first theorem,
+    and a triangulation with 14 vertices attains the bound of the third one. The files as
+    they are here were built from the sources and replayed with leanchecker on 24 December 2026, on a Mac
+    and on Linux; on Linux, lake comparator accepted the three theorems with three kernels (con-ron,
+    nanoda, and Lean's own).
+
+alignment:
+  namespace: "PlaneGraph"
+  statements:
+    - source: "Paper, Theorem 1.1, lower bound"
+      lean: "bipartite_subgraph"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. The bound is a rational number; nothing is rounded."
+    - source: "Paper, Theorem 1.1, examples"
+      lean: "bipartite_subgraph_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. For n = 38k, k >= 1."
+    - source: "Paper, Theorem 1.2"
+      lean: "join_in_triangulation"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. leavesIn H T is the number of leaves contained in T."
+    - source: "Frank, Sebő and Tardos 1984, the min-max formula, one inequality (formula (2.1) in the paper)"
+      lean: "PlaneGraph.exists_join_partition"
+      module: "MaxCut.Interface1"
+      status: "proved"
+      note: "For every finite connected graph. Not among the compared theorems."
+    - source: "Paper, Lemma 2.1"
+      lean: "PlaneGraph.sides, PlaneGraph.triangle_face"
+      module: "MaxCut.Interface1"
+      status: "proved"
+      note: "Not among the compared theorems."
+    - source: "Paper, Lemmas 3.1(c), 3.2 and 3.3"
+      lean: "PlaneGraph.leaves_disjoint, PlaneGraph.leaf_nine, PlaneGraph.leaves_room"
+      module: "MaxCut.Interface2"
+      status: "proved"
+      note: "Not among the compared theorems."
+
+acknowledgements: >-
+  Lean 4 and Mathlib.

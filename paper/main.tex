@@ -1,0 +1,306 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1em
+
+% ------------------------------------------------------------ statements
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+% ------------------------------------------------------------ styles shared by the figures
+\definecolor{lightq}{gray}{0.90}
+\tikzset{
+  shade/.style={lightq},
+  edge/.style={line width=0.45pt},
+  joinedge/.style={line width=1.7pt,line cap=round},
+  gone/.style={line width=0.5pt,dash pattern=on 2pt off 1.8pt},
+  bc/.style={circle,fill=black,draw=black,line width=0.4pt,inner sep=0pt,minimum size=4.4pt},
+  gc/.style={circle,fill=black!45,draw=black,line width=0.4pt,inner sep=0pt,minimum size=4.4pt},
+  wc/.style={circle,fill=white,draw=black,line width=0.5pt,inner sep=0pt,minimum size=4.4pt},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+}
+\begin{document}
+
+\title[Largest cuts and T-joins in triangulations]{The largest cut of a $3$-connected planar cubic triangle-free graph and $T$-joins in triangulations}
+\author{Nicholas Amirsoleimani}
+\address{Independent researcher}
+\email{namir@berkeley.edu}
+\date{23 December 2026}
+\subjclass[2020]{Primary 05C35; Secondary 05C10, 05C70}
+\keywords{Bipartite subgraph, maximum cut, cubic graph, planar graph, triangulation, T-join}
+
+\begin{abstract}
+We show that every $3$-connected cubic planar triangle-free graph with $n$ vertices has a bipartite subgraph with at least $\min(5n/4-1,\,47n/38)$ edges. For $n\ge76$ this is $47n/38$, and
+the bound is attained for infinitely many $n$. So $47/38$ is the best constant for $3$-connected graphs. That it cannot be larger was shown by Thomassen in 2006; the best lower bound we are aware of was $39n/32-9/16$, by Cui and Wang.
+In the dual graph, we prove more: in a simple plane triangulation with $N$ vertices, every set $T$ of an even number of vertices has a $T$-join with at most $N/2+\max(0,\lambda-4)/4$ edges, where $\lambda$ counts
+the innermost sides of separating triangles that are contained in $T$.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+This paper grew out of work on the art gallery problem \cite{Shermer26}. The question how many guards are always enough led to $T$-joins in triangulations,
+and these turned out to answer a question about cubic graphs.
+
+\subsection{Cubic graphs}
+All graphs in this paper are finite and simple. How many edges of a cubic graph with $n$ vertices can we always keep if the remaining graph has to be bipartite? In other words, how large is a maximum cut? For triangle-free graphs, Hopkins and Staton \cite{HopkinsStaton82} proved that $\frac65n$ of the $\frac32n$ edges
+can be kept. Bondy and Locke \cite{BondyLocke86} showed that among connected graphs this is exact only for the Petersen graph and the dodecahedron.
+For planar graphs, Thomassen \cite{Thomassen06} proved that every $3$-connected cubic planar triangle-free graph has a bipartite subgraph with at least $\frac{29}{24}n-\frac76$ edges, and he showed by examples that the constant $\frac{29}{24}$ cannot be raised to more than
+$\frac{47}{38}$.
+Cui and Wang \cite{CuiWang09} improved the bound to $\frac{39}{32}n-\frac9{16}$. We are not aware of any later improvement for all these graphs; if no face has more than six edges, Nicodemos and Stehl\'ik \cite{NicodemosStehlik18} proved the bound $\frac32n-\sqrt{12n/5}$, which is much larger for large $n$. We close the gap between $\frac{39}{32}=1.21875$ and $\frac{47}{38}=1.2368\ldots$
+
+\begin{theorem}\label{thm:cut}
+Let $G$ be a $3$-connected cubic planar triangle-free graph with $n$ vertices. Then $G$ has a bipartite subgraph with at least
+\[
+\min\left(\frac54n-1,\ \frac{47}{38}n\right)
+\]
+edges, that is, with at least $\frac{47}{38}n$ edges if $n\ge76$. For every multiple $n$ of\/ $38$ there is such a graph in which no bipartite subgraph has more than $\frac{47}{38}n$ edges.
+\end{theorem}
+
+So $\frac{47}{38}$ is the best constant for $3$-connected graphs. As an upper limit it is due to Thomassen \cite{Thomassen06}; what this paper adds is the lower bound. We do not know whether the constant is the same for all connected cubic planar triangle-free graphs. The two terms in the minimum agree at $n=76$. The first one is exact for the dodecahedron, where $n=20$, but we do not claim that it is best possible for the other
+$n<76$. For $n<28$ the bound $\frac{17}{14}n$ is larger. It holds for all these graphs except the dodecahedron, by a theorem of Zhu \cite{Zhu09} on $2$-connected triangle-free graphs of maximum degree three.
+
+\subsection{\texorpdfstring{$T$}{T}-joins}
+Let $H$ be a connected graph and let $T$ be a set of an even number of its vertices. A \emph{$T$-join} is a set $F$ of edges such that $T$ is the set of all vertices that lie on an odd number of edges of $F$. We write $t(H,T)$ for the smallest number of edges of a $T$-join.
+
+A \emph{plane triangulation} is a plane graph with at least four vertices in which every face, including the outer one, is bounded by a triangle. If it has $N$ vertices, it has $3N-6$ edges and $2N-4$ faces, and it is $3$-connected.
+The dual graph of a $3$-connected cubic plane graph $G$ with $n$ vertices is a plane triangulation $H$ with $N=\frac n2+2$ vertices. If $T$ is the set of vertices of odd degree of $H$, the largest bipartite subgraphs of $G$ have exactly $\frac32n-t(H,T)$ edges
+(Section~\ref{sec:cubic}). In this form, Thomassen's bound says $t(H,T)\le\frac7{12}N$ and the bound of Cui and Wang $t(H,T)\le\frac9{16}N-\frac9{16}$, for this set $T$ and for triangulations in which all degrees are at least $4$. Their proofs use Tutte subgraphs whose blocks are long cycles.
+Ours starts from a min-max formula for $T$-joins and gives a bound for all plane triangulations and all sets $T$.
+
+A \emph{separating triangle} of a plane triangulation $H$ is a set $S$ of three pairwise adjacent vertices for which $H-S$ is not connected. Then $H-S$ has exactly two components (Lemma~\ref{lem:sides}). We call them the \emph{sides} of $S$.
+A \emph{leaf} is a side that contains no other side, neither of $S$ nor of any other separating triangle. Let $\lambda(H,T)$ be the number of leaves that are contained in $T$.
+
+\begin{theorem}\label{thm:join}
+Let $H$ be a plane triangulation with $N$ vertices, and let $T$ be a set of an even number of its vertices. Then
+\[
+t(H,T)\ \le\ \frac N2+\frac{\max(0,\lambda(H,T)-4)}4 .
+\]
+\end{theorem}
+
+If $H$ has no separating triangle, this is the bound $\frac N2$, which also follows from a theorem of Whitney \cite{Whitney31}: such a triangulation has a Hamiltonian cycle, a nonempty set $T$ cuts the cycle into paths, and both ways to take every second path give a $T$-join.
+In the language of signed graphs, Sol\'e and Zaslavsky \cite[p.~549]{SoleZaslavsky94} obtained the bound $\frac N2$ whenever $H$ has a Hamiltonian cycle.
+For every $2$-edge-connected graph, Frank \cite{Frank93} determined the maximum of $t(H,T)$ over all $T$ in terms of ear decompositions.
+Here we need a bound for a given $T$.
+
+Section~\ref{sec:join} proves Theorem~\ref{thm:join}. Section~\ref{sec:leaves} shows that a leaf has at least nine vertices if all of them have degree at least $5$, and Section~\ref{sec:cubic} deduces Theorem~\ref{thm:cut}.
+
+%=====================================================================
+\section{\texorpdfstring{$T$}{T}-joins in triangulations}\label{sec:join}
+
+Let $H$ be a plane triangulation with vertex set $V$ and $N=|V|$. The neighbors of a vertex $a$, in their cyclic order around $a$, form a cycle, the \emph{link} of $a$. For $K\subseteq V$ let $N(K)$ be the set of all vertices outside $K$ that have a neighbor in $K$.
+
+\begin{lemma}\label{lem:sides}
+Let $S$ be a set of three vertices of $H$.
+\begin{enumerate}
+\item[(a)] If $H-S$ is not connected, then the vertices of $S$ are pairwise adjacent, and $H-S$ has exactly two components, $K$ and $K^*$. We have $N(K)=N(K^*)=S$, and $K$ and $K^*$ are the sets of vertices in the two regions of the plane that are bounded by the triangle on $S$.
+\item[(b)] If the vertices of $S$ are pairwise adjacent and $H-S$ is connected, then the triangle on $S$ bounds a face.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every component $K$ of $H-S$ satisfies $N(K)=S$, because $H$ is $3$-connected. So for $a\in S$ the link of $a$ contains a vertex of every component. If we delete from this cycle the vertices of $S$ that lie on it, there remain at most two connected pieces, and two only if both vertices of $S\setminus\{a\}$ lie on the cycle and are not consecutive there.
+Each of the pieces lies in one component. So there are exactly two components, and $a$ is adjacent to the other two vertices of $S$. The same holds for these. The edges from $a$ to the two pieces lie in different regions of the triangle on $S$, and vertices in different regions are not adjacent. So each region contains the vertices of exactly one component.
+
+(b) As $H-S$ is connected, one of the two regions of the triangle contains no vertex. It contains no edge either, because its ends would be two vertices of $S$, and $H$ is simple. So it is a face.
+\end{proof}
+
+\subsection*{The min-max formula}
+Let $T\subseteq V$ be a set with an even number of elements. We call a set of vertices \emph{odd} if it contains an odd number of elements of $T$. For $X\subseteq V$ let $q(X)$ be the number of odd components of $H-X$. Frank, Seb\H{o}, and Tardos \cite{FST84} proved that in every connected graph
+\begin{equation}\label{eq:fst}
+2\,t(H,T)=\max_{\mathcal P}\sum_{X\in\mathcal P}q(X),
+\end{equation}
+where $\mathcal P$ runs through all partitions of $V$ into nonempty classes; see also \cite[Chapter~2]{Cornuejols01}. We put $e(X)=q(X)-|X|$. Then \eqref{eq:fst} says that $2\,t(H,T)-N$ is the maximum of $\sum_{X\in\mathcal P}e(X)$. Let $c(X)$ be the number of odd components $K$ of $H-X$ with $|N(K)|=3$.
+
+\begin{lemma}\label{lem:count}
+Let $X\subseteq V$ be nonempty.
+\begin{enumerate}
+\item[(a)] If $c(X)\le3$, then $e(X)\le0$, with equality only if $X$ consists of a single vertex of\/ $T$.
+\item[(b)] If $c(X)\ge4$, then $e(X)\le\frac12(c(X)-4)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $|X|\le2$, then $H-X$ is connected. So $c(X)=0$ and $e(X)\le1-|X|\le0$. Equality requires that $X=\{x\}$ and that $T\setminus\{x\}$ has an odd number of elements, that is, $x\in T$.
+
+Let $|X|\ge3$. As $H$ is $3$-connected, every component $K$ of $H-X$ satisfies $|N(K)|\ge3$. Contract every odd component to a vertex, delete all other vertices outside $X$ and all edges between vertices of $X$, and keep only one edge from each set of parallel edges. The result is a simple planar bipartite graph with $|X|+q(X)\ge3$ vertices, so it has at most $2(|X|+q(X))-4$ edges. On the other hand, it has at least $3c(X)+4(q(X)-c(X))$ edges.
+Hence $2q(X)\le2|X|-4+c(X)$, that is, $e(X)\le\frac12(c(X)-4)$. This is negative if $c(X)\le3$.
+\end{proof}
+
+\subsection*{Big classes and their directions}
+From now on let $\mathcal P$ be a partition for which the maximum in \eqref{eq:fst} is attained, and choose it among all these with the largest number of classes. We call a class $X$ \emph{big} if $c(X)\ge4$. A \emph{direction} of a big class $X$ is an odd component $K$ of $H-X$ with $|N(K)|=3$.
+So $X$ has $c(X)$ directions, and they are pairwise disjoint. As $H-X$ has other components, $H-N(K)$ is not connected. By Lemma~\ref{lem:sides}, $N(K)$ is a separating triangle with the sides $K$ and $K^*=V\setminus(K\cup N(K))$, and $N(K^*)=N(K)$. A direction $K$ belongs to only one class, the one that contains $N(K)$. Figure~\ref{fig:classes} shows an example.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_classes}
+\caption{A triangulation with $N=14$ vertices; $T$ consists of the six white ones. The partition into the class $X$ of the black vertices, the class $Y$ of the gray ones, and six single vertices attains the maximum in \eqref{eq:fst}, which is $14$. Both $X$ and $Y$ are big and have four directions: three of the white vertices each, and one direction that contains the other big class. For $X$, this is the set of vertices in the interior of the shaded triangle. The six white vertices are the ends and also the leaves contained in $T$. The thick edges form a $T$-join with $7$ edges.}\label{fig:classes}
+\end{figure}
+
+\begin{lemma}\label{lem:nocut}
+Let $K$ be a direction of a big class $X$. Then every class other than $X$ is contained in $K$ or in $K^*$.
+\end{lemma}
+
+\begin{proof}
+Let $S=N(K)\subseteq X$. Suppose that a class $Y\ne X$ meets both $K$ and $K^*$. As $Y\cap S=\emptyset$, we can replace it by the two classes $Y\cap K$ and $Y\cap K^*$. We show that $q(Y\cap K)+q(Y\cap K^*)\ge q(Y)$. Then the new partition also attains the maximum in \eqref{eq:fst}, but has more classes, a contradiction.
+
+The vertices of $S$ are pairwise adjacent and not in $Y$. Let $C$ be the component of $H-Y$ that contains $S$. Every other component of $H-Y$ is contained in $K$ or in $K^*$, and it is also a component of $H-(Y\cap K)$ or of $H-(Y\cap K^*)$, respectively. The component of $H-(Y\cap K)$ that contains $S$ is $C_1=(C\cap K)\cup S\cup K^*$, and the component of $H-(Y\cap K^*)$ that contains $S$ is $C_2=(C\cap K^*)\cup S\cup K$.
+Together, $C_1$ and $C_2$ contain every element of $C$ once and every element of $V$ once more. As $|T|$ is even, $|T\cap C_1|+|T\cap C_2|$ has the same parity as $|T\cap C|$. So if $C$ is odd, then one of $C_1$ and $C_2$ is odd.
+\end{proof}
+
+\begin{lemma}\label{lem:occupied}
+If there are $r\ge1$ big classes, then at most $2(r-1)$ directions contain a big class.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F$ be a nonempty set of big classes. We call a direction of a class in $\mathcal F$ \emph{occupied} if it contains a class in $\mathcal F$, and show by induction on $|\mathcal F|$ that at most $2(|\mathcal F|-1)$ directions are occupied. This is clear if $|\mathcal F|=1$, because a direction of $X$ is disjoint from $X$. Let $|\mathcal F|\ge2$, and suppose that there are occupied directions. Let $K$ be one that contains no other occupied direction,
+and let $Y\in\mathcal F$ be a class contained in $K$. The set $K^*\cup N(K)$ is connected and disjoint from $Y$, so it lies in one component of $H-Y$. All other components of $H-Y$ are contained in $K\setminus Y$. By the choice of $K$ they are not occupied directions. So \emph{at most one direction of\/ $Y$ is occupied}.
+
+Now remove $Y$ from $\mathcal F$. We claim that \emph{at most one direction of the other classes ceases to be occupied}. Suppose that $L$ and $L'$ are two such directions, of the classes $Z$ and $Z'$. Then $Y$ is the only class in $\mathcal F$ that is contained in $L$, and the same holds for $L'$. As $L$ and $L'$ have $Y$ in common, $Z\ne Z'$. The class $Z'$ is not contained in $L$. By Lemma~\ref{lem:nocut} it is contained in $L^*$, so it is disjoint from the connected set
+$L\cup N(L)$. This set meets $L'$, because it contains $Y$, so it is contained in the component $L'$ of $H-Z'$. Hence $Z$, which contains $N(L)$, meets $L'$, and by Lemma~\ref{lem:nocut} $Z$ is contained in $L'$. So $L'$ contains two classes in $\mathcal F$, namely $Y$ and $Z$, a contradiction.
+
+By the induction hypothesis, at most $2(|\mathcal F|-2)+1+1=2(|\mathcal F|-1)$ directions are occupied.
+\end{proof}
+
+We call a direction an \emph{end} if it contains no big class.
+
+\begin{lemma}\label{lem:ends}
+The ends are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+Two directions of the same class are disjoint. Let $K$ and $L$ be ends of different classes $X$ and $Y$, and suppose that $K\cap L\ne\emptyset$. The end $K$ does not contain $Y$. By Lemma~\ref{lem:nocut}, $Y$ is disjoint from the connected set $K\cup N(K)$. This set meets $L$, so it is contained in the component $L$ of $H-Y$. Hence $X$, which contains $N(K)$, meets $L$. By Lemma~\ref{lem:nocut}, $L$ contains the big class $X$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:join}]
+Let $X_1,\dots,X_r$ be the big classes and $c_i=c(X_i)$. If $r=0$, then $e(X)\le0$ for all classes by Lemma~\ref{lem:count}, so $2\,t(H,T)\le N$.
+
+Let $r\ge1$, and let $\ell$ be the number of ends. By Lemma~\ref{lem:occupied}, $\ell\ge\sum c_i-2(r-1)$. Consider an end $K$. By Lemma~\ref{lem:nocut}, $K$ is a union of classes, and none of them is big. So by Lemma~\ref{lem:count} their numbers $e(X)$ add up to at most $0$. If $K\not\subseteq T$, then one of these classes is not a single vertex of $T$, and they add up to at most $-1$. Let $\ell_0$ be the number of ends that are contained in $T$. Each of them is a side of a separating triangle, so it contains a leaf, which is contained in $T$. As the ends are pairwise disjoint, these leaves are different, and
+$\ell_0\le\lambda=\lambda(H,T)$. The big classes are not contained in ends, and all other classes satisfy $e(X)\le0$. So
+\begin{align*}
+2\,t(H,T)-N&\ \le\ \sum_{i=1}^r\frac{c_i-4}2-(\ell-\ell_0)\ \le\ \frac{\ell+2(r-1)-4r}2-\ell+\ell_0\\
+&\ =\ \ell_0-\frac\ell2-r-1\ \le\ \frac{\ell_0}2-2\ \le\ \frac{\lambda-4}2,
+\end{align*}
+because $\ell\ge\ell_0$ and $r\ge1$.
+\end{proof}
+
+%=====================================================================
+\section{Leaves}\label{sec:leaves}
+
+\begin{lemma}\label{lem:leaves}
+Let $A$ be a leaf of $H$ and $S=N(A)$.
+\begin{enumerate}
+\item[(a)] The graph $H_A=H[A\cup S]$ is a plane triangulation without separating triangles, and $S$ bounds one of its faces.
+\item[(b)] If $S'\ne S$ is a separating triangle of $H$, then $S'\cap A=\emptyset$.
+\item[(c)] Two different leaves are disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:sides}, $A$ is the set of vertices in one region of the triangle on $S$. So $H_A$ is a plane triangulation in which the other region is a face. Suppose that $S'$ is a separating triangle of $H_A$. As $H_A-S=H[A]$ is connected, $S'\ne S$. The vertices of $S\setminus S'$ are pairwise adjacent, so one of the two sides of $S'$ in $H_A$ is disjoint from $S$. Call it $A'$. The vertices in $A'\subseteq A$ have no neighbors outside $H_A$. So $A'$ is a component of $H-S'$, too, that is, a side of $S'$ in $H$.
+As $N(A')=S'\ne S$, it is a proper subset of $A$, and $A$ is not a leaf.
+
+(b) The vertices of $S'\setminus S$ are pairwise adjacent, so $S'$ is contained in $A\cup S$ or disjoint from $A$. In the first case, $S'$ bounds a face of $H_A$ by (a) and Lemma~\ref{lem:sides}(b). This is not the face bounded by $S$, so it is also a face of $H$. But a separating triangle does not bound a face, because both of its regions contain vertices.
+
+(c) Let $A'\ne A$ be a leaf and $S'=N(A')$. If $S'=S$, then $A$ and $A'$ are the two sides of $S$. Otherwise $A$ is disjoint from $S'$ by (b), so it is contained in one side of $S'$. This is not $A'$, because the leaf $A'$ contains no other side. So it is the other side, which is disjoint from $A'$.
+\end{proof}
+
+\begin{lemma}\label{lem:nine}
+Let $A$ be a leaf in which every vertex has degree at least $5$ in $H$. Then $|A|\ge9$.
+\end{lemma}
+
+\begin{proof}
+Let $S=N(A)=\{a,b,c\}$, $m=|A|$, and let $D$ be the sum of the degrees of $a$, $b$, and $c$ in $H_A$. The vertices in $A$ have the same degree in $H_A$ as in $H$. As $H_A$ has $m+3$ vertices, it has $3m+3$ edges, and $5m\le2(3m+3)-D$, that is, $D\le m+6$.
+
+\emph{Vertices with a neighbor in $S$.} By Lemmas~\ref{lem:leaves}(a) and~\ref{lem:sides}(b), every triangle of $H_A$ bounds a face. The edge $ab$ lies on two faces, and one of them is bounded by $S$. So exactly one vertex in $A$ is adjacent to both $a$ and $b$, and the same holds for $b,c$ and for $c,a$. These three vertices are different, because a vertex $x$ that is adjacent to $a$, $b$, and $c$ would lie on the faces $xab$, $xbc$, $xca$ and have degree $3$. So the $D-6$ edges between $S$ and $A$ end in exactly
+$w=(D-6)-3=D-9$ vertices of $A$. Let $W$ be the set of these vertices and $P=A\setminus W$. Then $p=|P|=m-w\ge3$ by the first step. In Figure~\ref{fig:piece}(a), the vertices in $W$ are white and those in $P$ gray.
+
+\emph{Edges within $W$.} If $a$ has degree $d$ in $H_A$, then $d-3$ of the $d$ faces at $a$ have no other vertex in $S$: the exceptions are the face bounded by $S$, the other face at $ab$, and the other face at $ac$. In each of these $d-3$ faces the edge opposite to $a$ joins two vertices in $W$. Altogether we find $D-9=w$ such edges at $a$, $b$, and $c$. They are different: those found at the same corner are different edges of its link, and an edge found at two corners, say at $a$ and at $b$, would have two ends that are adjacent to both $a$ and $b$, which is impossible.
+
+\emph{Edges with an end in $P$.} The graph $H_A$ has $3m+3$ edges. Three of them lie within $S$, $w+3$ join $S$ to $A$, and at least $w$ lie within $W$. As the vertices in $P$ have no neighbors in $S$, at most
+\[
+3m+3-3-(w+3)-w=3p+w-3
+\]
+edges have an end in $P$. On the other hand, the degrees of the vertices in $P$ add up to at least $5p$, and at most $3p-6$ edges have both ends in $P$, because $p\ge3$. So at least $2p+6$ edges have an end in $P$. Hence $2p+6\le3p+w-3$, that is, $m=p+w\ge9$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_piece}
+\caption{(a)~The icosahedron, drawn in one of its faces $abc$. The nine inner vertices have degree $5$. (b)~The dual picture: the dodecahedron without one vertex, with three loose edges. It has nine pentagons. The thick edges in~(a) are dual to the dashed edges in~(b). If we delete these five edges in~(b), every pentagon loses an odd number of edges, and a bipartite graph remains (black and white vertices).}\label{fig:piece}
+\end{figure}
+
+\begin{lemma}\label{lem:room}
+If $A_1,\dots,A_k$ are different leaves of $H$, then $N\ge\frac12(k+4)+\sum_{i=1}^k|A_i|$.
+\end{lemma}
+
+\begin{proof}
+Let $S_i=N(A_i)$ and $R=V\setminus(A_1\cup\dots\cup A_k)$. Each $S_i$ is disjoint from each $A_j$: this is Lemma~\ref{lem:leaves}(b) if $S_i\ne S_j$, and clear if $S_i=S_j=N(A_j)$. So $R$ contains $S_1,\dots,S_k$; hence $|R|\ge3$ if $k\ge1$, and for $k=0$ we have $N\ge4$. Let $D_i$ be the region of the triangle on $S_i$ that contains $A_i$. By Lemma~\ref{lem:sides}, $A_i$ is the set of all vertices in $D_i$. So $D_1,\dots,D_k$ are different regions. In the plane graph $H[R]$ no vertex and therefore no edge lies in $D_i$, so $D_i$ is a face. Each of these $k$ faces is bounded by three edges, and each edge
+lies on the boundary of at most two faces. As $H[R]$ has at most $3|R|-6$ edges, $3k\le2(3|R|-6)$, that is, $|R|\ge\frac12(k+4)$. By Lemma~\ref{lem:leaves}(c), $N=|R|+\sum|A_i|$.
+\end{proof}
+
+%=====================================================================
+\section{Cubic graphs}\label{sec:cubic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}, the lower bound]
+Fix an embedding of $G$ in the plane, and let $H$ be its dual graph. As $G$ is $3$-connected and cubic, $H$ is a plane triangulation, and by Euler's formula it has $N=\frac n2+2$ vertices. The degree of a vertex of $H$ is the length of the cycle that bounds the corresponding face of $G$, so it is at least $4$. Let $T$ be the set of all vertices of odd degree of $H$; their number is even.
+
+\emph{Cuts and $T$-joins.} This connection is well known; it was used in \cite{Thomassen06} and \cite{CuiWang09}, and by Hadlock \cite{Hadlock75} to find largest cuts of planar graphs in polynomial time. The number of edges outside a largest bipartite subgraph is also studied as the frustration index of a signed graph, see \cite{SoleZaslavsky94}.
+A bipartite subgraph of $G$ with as many edges as possible consists of all edges between two complementary sets of vertices. A set of edges has this form if and only if every cycle of $G$ contains an even number of its edges, and it is enough to require this for the cycles that bound faces, because these generate the cycle space. So the edges outside a set $F$ have this form if and only if, for every face,
+the number of edges of $F$ on its boundary has the same parity as the length of the boundary, that is, if and only if the edges of $H$ that are dual to $F$ form a $T$-join. So \emph{the largest bipartite subgraphs of $G$ have exactly $\frac32n-t(H,T)$ edges.}
+
+\emph{The bound.} We show that
+\begin{equation}\label{eq:t}
+t(H,T)\ \le\ \max\left(\frac N2,\ \frac{10}{19}(N-2)\right).
+\end{equation}
+Let $\lambda=\lambda(H,T)$. If $\lambda\le4$, then $t(H,T)\le\frac N2$ by Theorem~\ref{thm:join}. Let $\lambda\ge5$. The vertices of a leaf contained in $T$ have odd degrees, which are at least $4$ and therefore at least $5$. So these $\lambda$ leaves have at least nine vertices each by Lemma~\ref{lem:nine}, and Lemma~\ref{lem:room} gives $N\ge\frac12(\lambda+4)+9\lambda$, that is, $\lambda\le\frac2{19}(N-2)$. By Theorem~\ref{thm:join},
+\[
+t(H,T)\ \le\ \frac N2+\frac{\lambda-4}4\ =\ \frac{N-2}2+\frac\lambda4\ \le\ \frac{N-2}2+\frac{N-2}{38}\ =\ \frac{10}{19}(N-2).
+\]
+As $N=\frac n2+2$, the right side of \eqref{eq:t} is $\max(\frac n4+1,\frac5{19}n)$. So $G$ has a bipartite subgraph with at least $\min(\frac54n-1,\frac{47}{38}n)$ edges. For $n\ge76$ the second term is not larger than the first.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}, the examples]
+Thomassen \cite{Thomassen06} gave a class of graphs that shows that the constant cannot be larger than $\frac{47}{38}$. For completeness we describe such graphs, with a proof.
+
+Let $H_0$ be a triangle ($R=3$) or a plane triangulation with $R\ge4$ vertices. In each of the $2R-4$ faces of $H_0$ we draw nine vertices and $27$ edges, as in Figure~\ref{fig:piece}(a), so that they form an icosahedron together with the triangle that bounds the face. This gives a plane triangulation $H$ with
+$N=R+9(2R-4)$ vertices, so $N-2=19(R-2)$. The new vertices have degree $5$. A vertex of degree $d$ in $H_0$ gets three new neighbors in each of the $d$ faces around it, so it has degree $4d\ge8$ in $H$. In particular, the set $T$ of vertices of odd degree of $H$ consists of the $9(2R-4)$ new vertices.
+
+The dual graph $G$ of $H$ is planar, cubic, and $3$-connected, it has $n=2N-4=38(R-2)$ vertices, and every face of $G$ is bounded by a cycle of length at least $5$. (We get $G$ from the dual graph of $H_0$ if we replace every vertex by a dodecahedron without one vertex; see Figure~\ref{fig:piece}(b).) Hence $G$ has no triangle: three edges leave a triangle of a cubic graph, so in one of its two regions there is at most one of them. As $G$ is $3$-connected, this region contains no vertex. So it would be a face with only three edges.
+
+Every $T$-join of $H$ contains an edge at each of the new vertices. An edge covers at most two of them, and if it covers two, they lie in the same face of $H_0$. So a $T$-join contains at least $\frac92$ and hence at least $5$ edges with a new end in each of the $2R-4$ faces, and $t(H,T)\ge5(2R-4)=\frac5{19}n$. So no bipartite subgraph of $G$ has more than $\frac32n-\frac5{19}n=\frac{47}{38}n$ edges. Every multiple $n$ of $38$ occurs, because $R\ge3$ is arbitrary.
+\end{proof}
+
+For $n\ge76$, the largest bipartite subgraphs of these graphs have exactly $\frac{47}{38}n$ edges by the first part of the theorem. This also holds for $n=38$, where the first part gives at least $46.5$, hence $47$ edges.
+
+%=====================================================================
+\section{Remarks}\label{sec:remarks}
+
+\subsection*{Theorem~\ref{thm:join} is best possible}
+In the examples of Section~\ref{sec:cubic} with $R\ge4$, a leaf that is contained in $T$ lies in one face of $H_0$, because it is connected. So it is contained in one of the $2R-4$ sets of nine new vertices. Each of these sets is a side of the triangle around its face, and it contains no smaller side $A'$, because $N(A')$ would be a separating triangle of the icosahedron, which has none. So these leaves are exactly the $2R-4$ sets of nine new vertices, $\lambda=2R-4\ge4$, and
+\[
+\frac N2+\frac{\lambda-4}4=\frac{19R-36}2+\frac{2R-8}4=10(R-2)\le t(H,T) .
+\]
+So equality holds in Theorem~\ref{thm:join}.
+
+\subsection*{Other sets \texorpdfstring{$T$}{T}}
+In the proof of \eqref{eq:t}, the choice of $T$ was used only to see that the vertices of the leaves in question have degree at least $5$. So if all degrees of a plane triangulation $H$ with $N$ vertices are at least $5$, then $t(H,T)\le\max(\frac N2,\frac{10}{19}(N-2))$ holds for \emph{every} set $T$ of an even number of vertices.
+
+\subsection*{Tests by computer}
+The proofs do not depend on any computation. Independently of them, a program checked Theorem~\ref{thm:join} for all plane triangulations with at most $13$ vertices and all sets $T$ of an even number of vertices (about $2.2\cdot10^8$ pairs, with $\lambda\ge5$ in $536{,}064$ of them), and Theorem~\ref{thm:cut} for all graphs with $n\le20$. Another one computed the largest bipartite subgraphs of the graphs in Section~\ref{sec:cubic} for $n=38$, $76$, and $114$
+by going through all partitions of the vertices of Figure~\ref{fig:piece}(b). The programs are in the folder \texttt{programs} that comes with this paper.
+
+%=====================================================================
+\section*{Use of artificial intelligence}
+The author started and directed this work. Claude, a language model by Anthropic, was used throughout: in the search for the examples and the proofs, for the programs, and in writing the text. Unlike the theorem in \cite{Shermer26}, the results of this paper have not been verified in a proof assistant. The author takes responsibility for the content.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

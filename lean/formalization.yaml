@@ -44,10 +44,13 @@ sources:
     type: paper
     id: "doi:10.1002/jgt.20178"
     location: "Journal of Graph Theory 53 (2006), 261-269"
-    relationship: background
+    relationship: adapts
     note: >-
-      Shows that the constant cannot be larger than 47/38, and proves the lower bound 29n/24 - 7/6. The
-      second theorem here is about examples of this kind.
+      Shows by examples that the constant cannot be larger than 47/38, and proves the lower bound
+      29n/24 - 7/6. The second theorem here (bipartite_subgraph_sharp) adapts this upper limit: for every
+      k >= 1 it gives such a graph with 38k vertices in which no bipartite subgraph has more than 47k
+      edges. The Lean proof uses a ladder in which every vertex is replaced by a dodecahedron without one
+      vertex, and its own counting argument. We do not claim that these are the graphs of that paper.
   - title: "Maximum bipartite subgraphs of cubic triangle-free planar graphs"
     authors:
       - "Qing Cui"
@@ -65,11 +68,25 @@ sources:
     type: paper
     id: "doi:10.1007/BFb0121011"
     location: "Mathematical Programming Studies 22 (1984), 99-112"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      The min-max formula for T-joins. The inequality that is needed (some partition of the vertices gives
-      at least twice the size of a smallest T-join) is proved in MaxCut/FstCount.lean by a direct
-      argument with the sizes of smallest joins, in the spirit of Sebő's distances.
+      The min-max formula for T-joins. Only the inequality that is needed (some partition of the vertices
+      gives at least twice the size of a smallest T-join) is proved here, independently, in
+      MaxCut/FstCount.lean: it is derived from the sizes of smallest joins, after Sebő (next entry). It is
+      a step in the proofs of join_in_triangulation and bipartite_subgraph and is not one of the three
+      compared theorems.
+  - title: "Undirected distances and the postman-structure of graphs"
+    authors:
+      - "András Sebő"
+    type: paper
+    id: "doi:10.1016/0095-8956(90)90062-5"
+    location: "Journal of Combinatorial Theory, Series B 49 (1990), 10-39"
+    relationship: adapts
+    note: >-
+      Shows that at most one edge of a smallest T-join leaves a component of a level set of the distances.
+      MaxCut/FstDist.lean proves a version of this with the sizes of smallest joins in place of distances
+      in a weighted graph. It is used for the inequality of Frank, Sebő and Tardos and is not one of the
+      three compared theorems.
 
 status:
   scope: >-
